@@ -80,6 +80,10 @@ p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balan
 @media(max-width:600px) and (min-height:740px){.ob .wel .art{aspect-ratio:8/5}}
 @media(max-width:350px){.bar{gap:6px}.bar .seg button{padding:0 4px;font-size:15px}.bar .btn{padding:0 11px;font-size:15px}}
 @media(max-width:600px){.ed .grip{width:30px}.ed .ib:not(.grip){width:36px}.ed textarea{padding-inline:6px 2px}}
+/* avattu taulu: tiivis, jotta mahdollisimman moni asia näkyy kerralla */
+.bd .when.tn{display:none}.bd .rk li{padding:0;column-gap:10px;min-height:38px}.bd .rk li::before{font-size:15px;padding:10px 0 2px;color:var(--mut)}.bd .rk .chk{position:relative;width:26px;height:26px;border-width:2.5px}.bd .rk .chk::after{content:"";position:absolute;inset:-7px -8px}.bd .rk .chk svg{width:15px}.bd .nm{font-size:15px;line-height:1.25}.bd button.nm{min-height:38px}
+.bd .wk .chk{width:min(30px,80%)}.bd .wk li{padding:3px 0 5px}.bd .wk .nm{padding:2px 0}.bd .ed textarea{font-size:16px;min-height:38px;padding-block:8px}.bd .ed .ib{height:38px}.bd .bar{margin:8px 0 6px}.bd .seg button{min-height:32px;font-size:14px}.bd .bar .btn{min-height:38px;font-size:14px}.bd .pn{margin:0 0 4px}.bd .pn .ar,.bd .strip .ar{height:38px}.bd .st li{padding:5px 0}.bd .st p{font-size:15px}.bd .st div{height:10px;margin-top:3px}
+@media(max-width:600px){.ban{border-radius:18px;margin-bottom:8px}.ban>div:first-child{min-height:64px;gap:3px;padding:7px 14px 8px;justify-content:center}.ban h2{font-size:18px}.ban p{font-size:13px;line-height:1.25}.ban .art{inset:0 0 0 34%;-webkit-mask:none;mask:none}.ban .art::after{background:linear-gradient(0deg,color-mix(in srgb,var(--b) 88%,transparent) 30%,transparent 78%),linear-gradient(90deg,var(--b) 2%,transparent 40%)}.bd .day{padding:0;gap:0}.bd .day i{width:min(32px,78%);font-size:13px;border-width:2.5px}.bd .add{margin:6px 0 4px}.bd .add input,.bd .add .btn{height:42px}}
 /* matala näyttö: taitettu puhelin, kansinäyttö */
 @media(max-height:540px){header h1{display:none}#top{padding:0}@media(min-width:700px){header h1{display:block}#top{padding:6px 16px 2px}}main{padding-top:8px}.ban p{display:none}.ban>div:first-child{padding-block:10px;min-height:56px}.ban .art{min-height:0;inset-block-end:0;-webkit-mask:none;mask:none}.go,#foot{padding-block:4px}.when{min-height:28px}.wall{grid-auto-rows:minmax(140px,1fr)}.intro h1{font-size:28px}}
 /* historia */
@@ -187,7 +191,7 @@ const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"
 
 /* --- osat --- */
 const strip=()=>`<div class="strip"><button class="ar" id="w-" data-a="wk" data-n="-7" aria-label="Edellinen viikko">‹</button>${week(sel).map(k=>`<button class="day" id="s${wd(k)}" data-a="sel" data-d="${k}" style="${cv(k)}" aria-pressed="${k===sel}" ${k>today()?'disabled':''} aria-label="${DL[wd(k)]} ${short(k)}">${D[wd(k)]}<i>${+k.slice(8)}</i></button>`).join('')}<button class="ar" id="w+" data-a="wk" data-n="7" aria-label="Seuraava viikko" ${add(mon(sel),7)>today()?'disabled':''}>›</button></div>
-<div class="when">${sel===today()?'Tänään, ':''}${sel===today()?DL[wd(sel)].toLowerCase():DL[wd(sel)]} ${short(sel)}${sel===today()?'':sel.slice(0,4)+' <button data-a="now">Tänään</button>'}</div>`;
+<div class="when${sel===today()?' tn':''}">${sel===today()?'Tänään, ':''}${sel===today()?DL[wd(sel)].toLowerCase():DL[wd(sel)]} ${short(sel)}${sel===today()?'':sel.slice(0,4)+' <button data-a="now">Tänään</button>'}</div>`;
 const tabs=()=>`<div class="tabs">${B.map((b,i)=>`<button data-a="board" data-b="${i}" id="t${i}" style="--b:var(--b${i})" aria-label="${b[0]}" ${ui.b===i?'aria-current="page"':''}>${art(i,5)}<span>${b[0]}</span></button>`).join('')}</div>`;
 const ban=(b,n,t)=>`<div class="ban" style="--b:var(--b${b});--y:${[100,59,55,97,64,92][b]}%"><div><h2>${B[b][0]}</h2><p>${t||B[b][1]}</p></div>${art(b,n)}</div>`;
 const seg=()=>`<div class="seg">${[['d','Päivä'],['w','Viikko'],['m','Kuukausi']].map(([p,n])=>`<button data-a="per" data-p="${p}" id="p${p}" aria-pressed="${ui.p===p}">${n}</button>`).join('')}</div>`;
@@ -210,7 +214,7 @@ function stats(b){const ks=monthDays(sel),l=inPeriod(b,ks).map(a=>{const w=D.map
 return l.length?`<ul class="st">${l.map(a=>`<li><p><span class="nm">${E(a.n)}</span><span>${a.t===1?'1 päivä':a.t+' päivää'}</span></p><div style="width:${a.t/mx*100}%">${a.w.map((n,i)=>n?`<i style="flex:${n};--c:var(--d${i})"></i>`:'').join('')}</div></li>`).join('')}</ul>`:'<p class="hint">Ei merkintöjä tässä kuussa.</p>'}
 const dens=b=>{const ks=monthDays(sel),mx=Math.max(1,...ks.map(k=>count(k,b)));return`<div class="dens" aria-hidden="true">${ks.map(k=>{const c=count(k,b);return`<i style="${c?cv(k):'--c:var(--line)'};--s:${c?8+10*c/mx:4}px"></i>`}).join('')}</div>`};
 
-function board(){const b=ui.b,l=list(b),n=l.filter(a=>on(sel,a.id)).length;let h=`<div class="in">${tabs()}${ban(b,ui.edit?5:n)}`;
+function board(){const b=ui.b,l=list(b),n=l.filter(a=>on(sel,a.id)).length;let h=`<div class="in bd">${tabs()}${ban(b,ui.edit?5:n)}`;
 if(ui.edit||!l.length)return h+`<div class="bar edh"><div><h3 style="font-size:22px">Muokkaa taulua</h3><p class="hint">${l.length} / 20 asiaa</p></div>${l.length?'<button class="btn" data-a="edit">Valmis</button>':''}</div><div class="two"><div>${adder(b)}${l.length?'<p class="hint">Raahaa kahvasta tärkeysjärjestykseen.<br>Muuta nimeä napauttamalla sitä.</p>':''}${editor(b)}</div>${bank(b)}</div></div>`;
 h+=`<div class="bar">${seg()}<button class="btn alt" data-a="edit">Muokkaa</button></div>`;
 if(ui.p==='d')h+=strip()+`<ol class="rows rk">${l.map(a=>`<li>${chk(sel,a)}<button class="nm" tabindex="-1" data-a="mark" data-k2="${sel}|${a.id}">${E(a.n)}</button></li>`).join('')}</ol>`;
