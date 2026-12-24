@@ -21,9 +21,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:flex;flex-direction:column}main{flex:1;overflow-y:auto;overflow-x:hidden}.in{width:100%;max-width:1240px;margin:auto;padding:0 16px 28px}
 header{display:flex;align-items:center;gap:12px;width:100%;max-width:1240px;margin:0 auto;padding:12px 16px 6px}header h1{font-size:23px;flex:1}
-nav{display:flex;gap:6px}nav button{min-height:44px;padding:0 18px;border-radius:22px;font-weight:800}nav [aria-current]{background:var(--ink);color:var(--bg)}
-#foot{border-top:1px solid var(--line);padding:6px 16px;justify-content:center}#foot button{flex:1;max-width:200px}#top nav{display:none}
-@media(min-width:700px){#foot{display:none}#top nav{display:flex}header h1{font-size:28px}}
+#back{font:inherit;display:inline-flex;align-items:center;gap:4px;margin:-10px 0 -10px -7px;padding:10px 12px 10px 0;vertical-align:top}#back svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:700px){header h1{font-size:28px}}
 .boot{display:grid;place-content:center;justify-items:center;height:100%;gap:14px;text-align:center;padding:24px}
 /* viikko */
 .strip{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr)) 36px;gap:2px;align-items:center;width:100%;max-width:620px;margin:0 auto}
@@ -73,12 +72,12 @@ ol,ul{list-style:none;margin:0;padding:0}
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.sug button{min-height:42px;padding:6px 15px;border-radius:21px;background:var(--bg);font-weight:700;text-align:start}.sug button::before{content:"+ "}.sug [aria-pressed=true]{background:var(--b);color:var(--k)}.sug [aria-pressed=true]::before{content:"✓ "}
 .two{display:grid;gap:0 32px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balance}.lead{text-align:center;padding:4px 8px 0}.lead p:first-child{font-weight:800;font-size:18px}.lead .hint{margin-top:2px}.own{font-size:20px;margin:22px 0 4px}.own .hint{font:700 15px Nunito,sans-serif;margin-inline-start:6px}
-.edh{flex-wrap:nowrap;align-items:center}.hh h2{font-size:32px;align-self:center}.cats{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);scrollbar-width:none}
+.edh{flex-wrap:nowrap;align-items:center}.cats{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);scrollbar-width:none}
 @media(max-width:600px){.ban{display:block;position:relative;border-radius:22px;isolation:isolate}.ban>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:12px 16px 10px;min-height:112px}.ban h2{font-size:24px;white-space:nowrap}.ban p{font-size:14px;line-height:1.3;margin:0}
 .ban .art{position:absolute;inset:0 0 28px 30%;z-index:-1;min-height:0;-webkit-mask:linear-gradient(#000 58%,transparent 94%);mask:linear-gradient(#000 58%,transparent 94%)}.ban .art::before{background-position:50% var(--y)}.ban .art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--b) 4%,color-mix(in srgb,var(--b) 60%,transparent) 22%,transparent 42%)}
-.bar{flex-wrap:nowrap}.bar .seg{flex:1}.bar .seg button{flex:1 1 auto;padding:0 8px}.bar .btn{padding:0 16px;flex:none}.hh{flex-wrap:wrap}.hh h2{flex:1 0 100%;font-size:28px;text-align:center}
+.bar{flex-wrap:nowrap}.bar .seg{flex:1}.bar .seg button{flex:1 1 auto;padding:0 8px}.bar .btn{padding:0 16px;flex:none}
 .strip{grid-template-columns:30px repeat(7,minmax(0,1fr)) 30px}.strip .ar{width:30px}.day i{font-size:14px}
-.when,.pn h3{font-size:16px}.pn h3{font-size:19px}.sec>h3{font-size:18px}
+.when,.pn h3{font-size:16px}.pn h3{font-size:19px}
 .ob .wel{grid-template-columns:repeat(2,minmax(0,1fr))}.ob .wel>div{font-size:17px}.ob .wel .art{aspect-ratio:2/1}.intro p{font-size:17px}.intro p+p{font-size:16px}}
 @media(max-width:600px) and (min-height:740px){.ob .wel .art{aspect-ratio:8/5}}
 @media(max-width:350px){.bar{gap:6px}.bar .seg button{padding:0 4px;font-size:15px}.bar .btn{padding:0 11px;font-size:15px}}
@@ -88,12 +87,10 @@ p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balan
 .bd .ed textarea{font-size:16px;min-height:38px;padding-block:8px}.bd .ed .ib{height:38px}.bd .bar{margin:8px 0 6px}.bd .seg button{min-height:32px;font-size:14px}.bd .bar .btn{min-height:38px;font-size:14px}.bd .pn{margin:0 0 4px}.bd .pn .ar,.bd .strip .ar{height:38px}.bd .st li{padding:5px 0}.bd .st p{font-size:15px}.bd .st div{height:10px;margin-top:3px}
 @media(max-width:600px){.ban{border-radius:18px;margin-bottom:8px}.ban>div:first-child{min-height:64px;gap:3px;padding:7px 14px 8px;justify-content:center}.ban h2{font-size:18px}.ban p{font-size:13px;line-height:1.25}.ban .art{inset:0 0 0 34%;-webkit-mask:none;mask:none}.ban .art::after{background:linear-gradient(0deg,color-mix(in srgb,var(--b) 88%,transparent) 30%,transparent 78%),linear-gradient(90deg,var(--b) 2%,transparent 40%)}.bd .day{padding:0;gap:0}.bd .day i{width:min(32px,78%);font-size:13px;border-width:2.5px}.bd .add{margin:6px 0 4px}.bd .add input,.bd .add .btn{height:42px}}
 /* matala näyttö: taitettu puhelin, kansinäyttö */
-@media(max-height:540px){header h1{display:none}#top{padding:0}@media(min-width:700px){header h1{display:block}#top{padding:6px 16px 2px}}main{padding-top:8px}.ban p{display:none}.ban>div:first-child{padding-block:10px;min-height:56px}.ban .art{min-height:0;inset-block-end:0;-webkit-mask:none;mask:none}.go,#foot{padding-block:4px}.when{min-height:28px}.wall{grid-auto-rows:minmax(140px,1fr)}.intro h1{font-size:28px}}
-/* historia */
-.sec{margin-top:22px}.sec>h3{display:inline-block;background:var(--b);color:var(--k);padding:8px 16px;border-radius:18px;font-size:19px;margin-bottom:6px}.done{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0}.done span{padding:7px 14px;border-radius:19px;background:var(--c);color:var(--k);font-weight:800;overflow-wrap:anywhere}
+@media(max-height:540px){header:not(:has(#back)) h1{display:none}#top{padding:8px 16px 4px}header:not(:has(#back)){padding:4px!important}.ban p{display:none}.ban>div:first-child{padding-block:10px;min-height:56px}.ban .art{min-height:0;inset-block-end:0;-webkit-mask:none;mask:none}.go{padding-block:4px}.when{min-height:28px}.wall{grid-auto-rows:minmax(140px,1fr)}.intro h1{font-size:28px}}
+/* viikko ja kuukausi */
 .grid2{display:grid;gap:0 32px}@media(min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:520px;margin:auto;text-align:center}.cal b{font-size:14px}.cal button{aspect-ratio:1;position:relative;display:grid;place-items:center;font-weight:800;font-size:15px}.cal button i{position:absolute;inset:0;margin:auto;border-radius:50%;background:var(--c)}.cal button span{position:relative}.cal .has{color:var(--k)}.cal button:disabled{opacity:.35}
-.dens{display:flex;align-items:center;gap:1px;height:20px;margin:6px 0}.dens i{flex:1;display:grid;place-items:center;height:100%}.dens i::after{content:"";width:min(74%,var(--s));aspect-ratio:1;border-radius:50%;background:var(--c)}
 .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:120px;margin:10px 0 14px;max-width:520px}.six div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px;font-weight:700}.six i{display:block;background:var(--b,#f0a07c);border-radius:8px 8px 0 0;min-height:2px}
 .st li{padding:7px 0;border-bottom:1px solid var(--line)}.st p{display:flex;justify-content:space-between;gap:12px;font-weight:700}.st div{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:4px;min-width:14px}.st i{background:var(--c)}
 /* aloitus */
@@ -171,7 +168,7 @@ function cloud(db,uid){
 }
 function device(){local=true;const d=ls.get('taulu-data')||{};acts=d.acts||{};days=d.days||{};prof=d.prof||null;
   const s=()=>{if(!ls.set('taulu-data',{acts,days,prof}))toast('Tämä selain ei salli tallentamista, tiedot katoavat suljettaessa.')};
-  api={act:s,mark:s,prof:s,year(){}};ready=true;render()}
+  api={act:s,mark:s,prof:s,year(){}};ready=true;render();back()}
 function boot(m){const e=$('#bootmsg');if(e)e.textContent=m}
 
 /* --- toiminnot --- */
@@ -215,7 +212,6 @@ function calendar(b){const ks=monthDays(sel),mx=Math.max(1,...ks.map(k=>count(k,
 function six(b){const ms=[5,4,3,2,1,0].map(i=>addMonth(sel.slice(0,8)+'01',-i)),v=ms.map(m=>sum(monthDays(m),b)),mx=Math.max(1,...v);return`<div class="six">${v.map((n,i)=>`<div>${n}<i style="height:${n/mx*70}px"></i>${M[+ms[i].slice(5,7)-1]}</div>`).join('')}</div>`}
 function stats(b){const ks=monthDays(sel),l=inPeriod(b,ks).map(a=>{const w=D.map((_,i)=>ks.filter(k=>wd(k)===i&&on(k,a.id)).length);return{...a,w,t:w.reduce((x,y)=>x+y)}}).sort((x,y)=>y.t-x.t),mx=l[0]?.t||1;
 return l.length?`<ul class="st">${l.map(a=>`<li><p><span class="nm">${E(a.n)}</span><span>${a.t===1?'1 päivä':a.t+' päivää'}</span></p><div style="width:${a.t/mx*100}%">${a.w.map((n,i)=>n?`<i style="flex:${n};--c:var(--d${i})"></i>`:'').join('')}</div></li>`).join('')}</ul>`:'<p class="hint">Ei merkintöjä tässä kuussa.</p>'}
-const dens=b=>{const ks=monthDays(sel),mx=Math.max(1,...ks.map(k=>count(k,b)));return`<div class="dens" aria-hidden="true">${ks.map(k=>{const c=count(k,b);return`<i style="${c?cv(k):'--c:var(--line)'};--s:${c?8+10*c/mx:4}px"></i>`}).join('')}</div>`};
 
 function board(){const b=ui.b,l=list(b),n=l.filter(a=>on(sel,a.id)).length;let h=`<div class="in bd">${tabs()}${ban(b,ui.edit?5:n)}`;
 if(ui.edit||!l.length)return h+`<div class="bar edh"><div><h3 style="font-size:22px">Muokkaa taulua</h3><p class="hint">${l.length} / 20 asiaa</p></div>${l.length?'<button class="btn" data-a="edit">Valmis</button>':''}</div><div class="two"><div>${adder(b)}${l.length?'<p class="hint">Raahaa kahvasta tärkeysjärjestykseen.<br>Muuta nimeä napauttamalla sitä.</p>':''}${editor(b)}</div>${bank(b)}</div></div>`;
@@ -223,12 +219,6 @@ h+=`<div class="bar">${seg()}<button class="btn alt" data-a="edit">Muokkaa</butt
 if(ui.p==='d')h+=strip()+`<ol class="rows rk">${l.map(a=>`<li>${chk(sel,a)}<button class="nm" tabindex="-1" data-a="mark" data-k2="${sel}|${a.id}">${E(a.n)}</button></li>`).join('')}</ol>`;
 if(ui.p==='w')h+=periodNav()+weekRows(b,true);
 if(ui.p==='m')h+=periodNav()+`<div class="grid2"><div>${calendar(b)}</div><div style="--b:var(--b${b})"><h3 style="margin-top:14px">Merkinnät puolen vuoden aikana</h3>${six(b)}</div></div><h3 style="margin:18px 0 4px">Kuukauden asiat</h3>${stats(b)}`;
-return h+'</div>'}
-
-function hist(){let h=`<div class="in"><div class="bar hh"><h2>Kaikki taulut</h2>${seg()}</div>`;const sec=f=>B.map((x,b)=>`<section class="sec" style="--b:var(--b${b})"><h3>${x[0]}</h3>${f(b)}</section>`).join('');
-if(ui.p==='d')h+=strip()+`<div class="grid2">${sec(b=>{const d=ofDay(sel,b);return d.length?`<div class="done" style="${cv(sel)}">${d.map(id=>`<span>${E(acts[id].n)}</span>`).join('')}</div>`:'<p class="hint">Ei merkintöjä.</p>'})}</div>`;
-if(ui.p==='w')h+=periodNav()+sec(b=>weekRows(b));
-if(ui.p==='m')h+=periodNav()+`<div class="grid2"><div>${calendar()}</div><div><h3 style="margin-top:14px">Merkinnät puolen vuoden aikana</h3>${six()}</div></div><div class="grid2">${sec(b=>`${dens(b)}${six(b)}${stats(b)}`)}</div>`;
 return h+'</div>'}
 
 /* aloitus: 0 tervetuloa, 1–6 keräily, 7–12 järjestys, 13 valmis */
@@ -242,7 +232,7 @@ function render(){if(!ready||dragging)return;needYear(mon(sel));needYear(add(mon
 const f=document.activeElement,fi=f?.id,val=/INPUT|TEXTAREA/.test(f?.tagName)?f.value:null,ss=val!=null?f.selectionStart:0,sl=$('#cats')?.scrollLeft||0,draft=$('#new')?.value||'';
 let mainH,foot,head='';
 if((prof?.step||0)<13){[mainH,foot]=onboard();foot=`<div class="go">${foot}</div>`}
-else{mainH=ui.v==='home'?home():ui.v==='board'?board():hist();const nv=p=>`<button data-a="nav" data-v="home" id="${p}1" ${ui.v!=='hist'?'aria-current="page"':''}>Taulut</button><button data-a="nav" data-v="hist" id="${p}2" ${ui.v==='hist'?'aria-current="page"':''}>Historia</button>`;head=`<header id="top"><h1>Elämäntaulut</h1><nav>${nv('u')}</nav></header>`;foot=`<nav id="foot">${nv('l')}</nav>`}
+else{mainH=ui.v==='board'?board():home();foot='';head=`<header id="top">${ui.v==='board'?'<h1><button data-a="nav" data-v="home" id="back" aria-label="Takaisin kaikkiin tauluihin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Elämäntaulut</button></h1>':'<h1>Elämäntaulut</h1>'}</header>`}
 let m=$('main');if(!m){$('#app').innerHTML='<div id="hd"></div><main></main><div id="ft"></div>';m=$('main')}
 $('#hd').innerHTML=(local&&window.claude?.use?'<p class="warn">Tiedot tallentuvat nyt vain tähän laitteeseen.</p>':'')+head;m.innerHTML=mainH;$('#ft').innerHTML=foot;
 if($('#cats'))$('#cats').scrollLeft=sl;if($('#new'))$('#new').value=draft;
@@ -261,7 +251,7 @@ sug(d){const b=+d.b,h=list(b).find(a=>a.n.toLowerCase()===d.s.toLowerCase());h?r
 step(d){const inp=$('#new');if(inp?.value.trim())addAct(+inp.form.dataset.b,inp.value);if(inp)inp.value='';ui.cat=0;const s=Math.max(0,(prof?.step||0)+ +d.n);setProf({step:s});if(s===13)ui={...ui,v:'home'}}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const d=t.dataset;
 if(d.a==='mark'){const[k,id]=(d.k||d.k2).split('|');return mark(id,k,!on(k,id))}
-const keep=act[d.a](d);saveUi();render();if(!keep)topScroll()});
+const keep=act[d.a](d);saveUi();render();back();if(!keep)topScroll()});
 document.addEventListener('submit',e=>{e.preventDefault();const i=$('#new');if(addAct(+e.target.dataset.b,i.value))i.value='';render();$('#new')?.focus({preventScroll:true})});
 document.addEventListener('change',e=>{const id=e.target.dataset?.name;if(!id)return;const n=e.target.value.trim().replace(/\s+/g,' ').slice(0,80);if(!n){e.target.value=acts[id].n;return}if(n!==acts[id].n)setAct(id,{n})});
 document.addEventListener('keydown',e=>{const g=e.target.closest?.('.grip');if(e.key==='Enter'&&e.target.dataset?.name){e.preventDefault();e.target.blur()};if(g&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();const li=g.closest('li'),id=li.dataset.id,b=acts[id].b;moveTo(b,id,list(b).findIndex(a=>a.id===id)+(e.key==='ArrowUp'?-1:1));render()}});
@@ -271,10 +261,13 @@ const place=()=>{const mid=r=>r.bottom-26;for(;;){const p=li.previousElementSibl
 const tick=()=>{const r=m.getBoundingClientRect();const v=y<r.top+60?-9:y>r.bottom-60?9:0;if(v){m.scrollTop+=v;place()}raf=requestAnimationFrame(tick)};tick();
 const mv=ev=>{y=ev.clientY;place()},end=ev=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);dragging=false;li.classList.remove('drag');if(ev.type==='pointerup')moveTo(+ol.dataset.b,li.dataset.id,[...ol.children].indexOf(li));render()};
 addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+/* puhelimen oma takaisin-ele vie avatusta taulusta etusivulle eikä sulje sovellusta */
+const HB=!window.claude,back=()=>{if(!HB)return;const b=!!history.state?.taulu;if(ui.v==='board'&&!b)history.pushState({taulu:1},'');else if(ui.v==='home'&&b)history.back()};
+addEventListener('popstate',e=>{if(!HB||!ready||(prof?.step||0)<13)return;const v=e.state?.taulu?'board':'home';if(v===ui.v)return;ui.v=v;ui.edit=false;saveUi();render();topScroll()});
 /* vuorokausi vaihtuu sovelluksen ollessa auki */
 const roll=()=>{const t=today();if(t!==was){if(sel===was)sel=t;was=t;render()}};document.addEventListener('visibilitychange',()=>document.hidden||roll());setInterval(roll,30000);
 
-async function start(d){const u=d?.ui||ls.get('taulu-ui');if(u&&['home','board','hist'].includes(u.v)&&B[u.b]&&'dwm'.includes(u.p))ui={...ui,...u};if(d?.sel)sel=d.sel;
+async function start(d){const u=d?.ui||ls.get('taulu-ui');if(u&&['home','board'].includes(u.v)&&B[u.b]&&'dwm'.includes(u.p))ui={...ui,...u};if(d?.sel)sel=d.sel;
 window.claude?.hot?.snapshot?.(()=>({ui,sel}));
 if(!window.claude?.use)return device();
 const slow=setTimeout(()=>boot('Tietoihin ei saada vielä yhteyttä. Yritetään edelleen…'),10000);
