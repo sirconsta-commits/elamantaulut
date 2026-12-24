@@ -23,7 +23,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
 header{display:flex;align-items:center;gap:12px;width:100%;max-width:1240px;margin:0 auto;padding:12px 16px 6px}header h1{font-size:23px;flex:1}
 #back{font:inherit;display:inline-flex;align-items:center;gap:4px;margin:-10px 0 -10px -7px;padding:10px 12px 10px 0;vertical-align:top}#back svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:700px){header h1{font-size:28px}}
-@media(min-width:601px){.bd .ban{margin-bottom:8px;border-radius:20px}.bd .ban .art{min-height:104px!important}.bd .ban .art::before{background-position:50% calc(var(--y)*.9)}.bd .ban h2{font-size:28px!important}.bd .ban>div:first-child{padding-block:10px}.bd .ban p{font-size:15px;margin-top:3px}}
+@media(min-width:601px){}
 .boot{display:grid;place-content:center;justify-items:center;height:100%;gap:14px;text-align:center;padding:24px}
 /* viikko */
 .strip{display:grid;grid-template-columns:36px repeat(7,minmax(0,1fr)) 36px;gap:2px;align-items:center;width:100%;max-width:620px;margin:0 auto}
@@ -49,7 +49,7 @@ header{display:flex;align-items:center;gap:12px;width:100%;max-width:1240px;marg
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:4px 0 10px}
 .tabs button{background:var(--b);color:var(--k);border-radius:14px;min-height:46px;padding:4px;display:grid;justify-items:center;align-content:center;font-size:14px;font-weight:800;line-height:1.1}.tabs .art{height:38px;width:100%;border-radius:11px;overflow:hidden}.tabs span{display:none}
 .tabs [aria-current]{box-shadow:inset 0 0 0 3px var(--k)}@media(min-width:900px){.tabs span{display:block}}
-.ban{background:var(--b);color:var(--k);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;margin-bottom:12px}.ban>div:first-child{padding:18px 6px 18px 20px}.ban .art{align-self:stretch;min-height:clamp(150px,24vw,230px);-webkit-mask:linear-gradient(90deg,transparent,#000 28%);mask:linear-gradient(90deg,transparent,#000 28%)}.ban{container-type:inline-size}.ban h2{font-size:clamp(17px,calc((54cqw - 30px)/7.8),42px);overflow-wrap:normal}.ban p{margin-top:6px;font-weight:700}
+
 .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:12px 0}.seg{display:flex;background:var(--soft);border-radius:23px;padding:3px}.seg button{min-height:40px;padding:0 15px;border-radius:20px;font-weight:800}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .pn{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 12px}.pn h3{min-width:210px;text-align:center;font-size:20px}
 ol,ul{list-style:none;margin:0;padding:0}
@@ -68,14 +68,14 @@ ol,ul{list-style:none;margin:0;padding:0}
 .ib{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.ib svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.grip{touch-action:none;cursor:grab;color:var(--mut)}.ed{user-select:none;-webkit-user-select:none}.ed li{column-gap:2px}
 .ed .drag{background:var(--soft);border-radius:14px}
 .add{display:flex;gap:8px;margin:14px 0 6px}.add input{flex:1;height:50px;border:2px solid var(--line);border-radius:25px;background:var(--bg);padding:0 18px;font-size:16px}.add .btn{height:50px;border-radius:25px}
-.hint{color:var(--mut);font-size:15px}.bank{background:var(--soft);border-radius:24px;padding:16px;margin-top:16px}.bank h3{font-size:20px;margin-bottom:10px}
+.hint{color:var(--mut);font-size:15px}
 .cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-inline:-16px;padding-inline:16px}.cats button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;font-weight:800;background:var(--bg)}.cats [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.sug button{min-height:42px;padding:6px 15px;border-radius:21px;background:var(--bg);font-weight:700;text-align:start}.sug button::before{content:"+ "}.sug [aria-pressed=true]{background:var(--b);color:var(--k)}.sug [aria-pressed=true]::before{content:"✓ "}
 .two{display:grid;gap:0 32px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balance}.lead{text-align:center;padding:4px 8px 0}.lead p:first-child{font-weight:800;font-size:18px}.lead .hint{margin-top:2px}.own{font-size:20px;margin:22px 0 4px}.own .hint{font:700 15px Nunito,sans-serif;margin-inline-start:6px}
 .edh{flex-wrap:nowrap;align-items:center}.cats{-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);scrollbar-width:none}
-@media(max-width:600px){.ban{display:block;position:relative;border-radius:22px;isolation:isolate}.ban>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:12px 16px 10px;min-height:112px}.ban h2{font-size:24px;white-space:nowrap}.ban p{font-size:14px;line-height:1.3;margin:0}
-.ban .art{position:absolute;inset:0 0 28px 30%;z-index:-1;min-height:0;-webkit-mask:linear-gradient(#000 58%,transparent 94%);mask:linear-gradient(#000 58%,transparent 94%)}.ban .art::before{background-position:50% var(--y)}.ban .art::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--b) 4%,color-mix(in srgb,var(--b) 60%,transparent) 22%,transparent 42%)}
+@media(max-width:600px){
+
 .bar{flex-wrap:nowrap}.bar .seg{flex:1}.bar .seg button{flex:1 1 auto;padding:0 8px}.bar .btn{padding:0 16px;flex:none}
 .strip{grid-template-columns:30px repeat(7,minmax(0,1fr)) 30px}.strip .ar{width:30px}.day i{font-size:14px}
 .when,.pn h3{font-size:16px}.pn h3{font-size:19px}
@@ -86,9 +86,14 @@ p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balan
 /* avattu taulu: tiivis, jotta mahdollisimman moni asia näkyy kerralla */
 .bd .when.tn{display:none}.bd .rk li{padding:0;column-gap:10px;min-height:38px}.bd .rk li::before{font-size:15px;padding:10px 0 2px;color:var(--mut)}.bd .rk .chk{position:relative;width:26px;height:26px;border-width:2.5px}.bd .rk .chk::after{content:"";position:absolute;inset:-7px -8px}.bd .rk .chk svg{width:15px}.bd .nm{font-size:15px;line-height:1.25}.bd button.nm{min-height:38px}
 .bd .ed textarea{font-size:16px;min-height:38px;padding-block:8px}.bd .ed .ib{height:38px}.bd .bar{margin:8px 0 6px}.bd .seg button{min-height:32px;font-size:14px}.bd .bar .btn{min-height:38px;font-size:14px}.bd .pn{margin:0 0 4px}.bd .pn .ar,.bd .strip .ar{height:38px}.bd .st li{padding:5px 0}.bd .st p{font-size:15px}.bd .st div{height:10px;margin-top:3px}
-@media(max-width:600px){.ban{border-radius:18px;margin-bottom:8px}.ban>div:first-child{min-height:64px;gap:3px;padding:7px 14px 8px;justify-content:center}.ban h2{font-size:18px}.ban p{font-size:13px;line-height:1.25}.ban .art{inset:0 0 0 34%;-webkit-mask:none;mask:none}.ban .art::after{background:linear-gradient(0deg,color-mix(in srgb,var(--b) 88%,transparent) 30%,transparent 78%),linear-gradient(90deg,var(--b) 2%,transparent 40%)}.bd .day{padding:0;gap:0}.bd .day i{width:min(32px,78%);font-size:13px;border-width:2.5px}.bd .add{margin:6px 0 4px}.bd .add input,.bd .add .btn{height:42px}}
+@media(max-width:600px){.bd .day{padding:0;gap:0}.bd .day i{width:min(32px,78%);font-size:13px;border-width:2.5px}.bd .add{margin:6px 0 4px}.bd .add input,.bd .add .btn{height:42px}}
 /* matala näyttö: taitettu puhelin, kansinäyttö */
-@media(max-height:540px){header:not(:has(#back)) h1{display:none}#top{padding:8px 16px 4px}header:not(:has(#back)){padding:4px!important}.ban p{display:none}.ban>div:first-child{padding-block:10px;min-height:56px}.ban .art{min-height:0;inset-block-end:0;-webkit-mask:none;mask:none}.go{padding-block:4px}.when{min-height:28px}.wall{grid-auto-rows:minmax(140px,1fr)}.intro h1{font-size:28px}}
+@media(max-height:540px){header:not(:has(#back)) h1{display:none}#top{padding:8px 16px 4px}header:not(:has(#back)){padding:4px!important}.go{padding-block:4px}.when{min-height:28px}.wall{grid-auto-rows:minmax(140px,1fr)}.intro h1{font-size:28px}}
+/* taulun yläosa: oma leveä maalaus, tekstille rauhallinen tila vasemmalla ja aihe kokonaisena oikealla */
+.ban{height:76px;display:flex;flex-direction:column;justify-content:center;padding:0 0 1px 16px;margin-bottom:8px;border-radius:18px;color:var(--k);background:var(--i) 100% 50%/auto 100% no-repeat var(--b)}.ban h2{font-size:19px;line-height:1.1;white-space:nowrap}.ban p{font-size:13px;font-weight:700;line-height:1.28;margin-top:4px}.ban span{display:block;white-space:nowrap}
+@media(max-width:350px){.ban{padding-left:12px;background-position:calc(100% + 26px) 50%}.ban h2{font-size:17px}.ban p{font-size:12px}}
+@media(min-width:601px){.ban{height:112px;padding-left:26px;border-radius:22px}.ban h2{font-size:30px}.ban p{font-size:16px;margin-top:6px}.ban span{display:inline}}
+@media(max-height:540px){.ban{height:58px}.ban p{display:none}}
 /* viikko ja kuukausi */
 .grid2{display:grid;gap:0 32px}@media(min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:520px;margin:auto;text-align:center}.cal b{font-size:14px}.cal button{aspect-ratio:1;position:relative;display:grid;place-items:center;font-weight:800;font-size:15px}.cal button i{position:absolute;inset:0;margin:auto;border-radius:50%;background:var(--c)}.cal button span{position:relative}.cal .has{color:var(--k)}.cal button:disabled{opacity:.35}
@@ -194,7 +199,8 @@ const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"
 const strip=()=>`<div class="strip"><button class="ar" id="w-" data-a="wk" data-n="-7" aria-label="Edellinen viikko">‹</button>${week(sel).map(k=>`<button class="day" id="s${wd(k)}" data-a="sel" data-d="${k}" style="${cv(k)}" aria-pressed="${k===sel}" ${k>today()?'disabled':''} aria-label="${DL[wd(k)]} ${short(k)}">${D[wd(k)]}<i>${+k.slice(8)}</i></button>`).join('')}<button class="ar" id="w+" data-a="wk" data-n="7" aria-label="Seuraava viikko" ${add(mon(sel),7)>today()?'disabled':''}>›</button></div>
 <div class="when${sel===today()?' tn':''}">${sel===today()?'Tänään, ':''}${sel===today()?DL[wd(sel)].toLowerCase():DL[wd(sel)]} ${short(sel)}${sel===today()?'':sel.slice(0,4)+' <button data-a="now">Tänään</button>'}</div>`;
 const tabs=()=>`<div class="tabs">${B.map((b,i)=>`<button data-a="board" data-b="${i}" id="t${i}" style="--b:var(--b${i})" aria-label="${b[0]}" ${ui.b===i?'aria-current="page"':''}>${art(i,5)}<span>${b[0]}</span></button>`).join('')}</div>`;
-const ban=(b,n,t)=>`<div class="ban" style="--b:var(--b${b});--y:${[100,59,55,97,64,92][b]}%"><div><h2>${B[b][0]}</h2><p>${t||B[b][1]}</p></div>${art(b,n)}</div>`;
+const SPLIT=[['Asiat, joista nautin','ja jotka tuottavat iloa.'],['Teot, jotka tukevat fyysistä','ja henkistä hyvinvointia.'],['Arkea tukevat toistuvat','tavat ja toimintamallit.'],['Millaisessa mielentilassa ja','olemisen tavassa haluan elää.'],['Mitä haluan saada aikaan','ja toteuttaa elämässäni.'],['Mitä haluan antaa, jakaa ja','tuoda muiden ihmisten elämään.']];
+const ban=(b,n,t)=>`<div class="ban" style="--b:var(--b${b});--i:url(ban${b}.jpg)"><h2>${B[b][0]}</h2><p>${(t?[t]:SPLIT[b]).map(s=>`<span>${s}</span>`).join(' ')}</p></div>`;
 const seg=()=>`<div class="seg">${[['d','Päivä'],['w','Viikko'],['m','Kuukausi']].map(([p,n])=>`<button data-a="per" data-p="${p}" id="p${p}" aria-pressed="${ui.p===p}">${n}</button>`).join('')}</div>`;
 const chk=(k,a,t)=>`<button class="chk" id="c${k}${a.id}" data-a="mark" data-k="${k}|${a.id}" style="${cv(k)}" aria-pressed="${on(k,a.id)}" ${k>today()?'disabled':''} aria-label="${E(a.n)}, ${DL[wd(k)].toLowerCase()} ${short(k)}">${t||TICK}</button>`;
 const editor=b=>{const l=list(b);return`<ol class="rows rk ed" data-b="${b}">${l.map((a,i)=>`<li data-id="${a.id}"><button class="ib grip" id="g${a.id}" aria-label="Siirrä: ${E(a.n)}. Raahaa tai käytä nuolinäppäimiä">${GRIP}</button><textarea id="n${a.id}" data-name="${a.id}" rows="1" maxlength="80" aria-label="Nimi" autocomplete="off">${E(a.n)}</textarea>${i>4?`<button class="ib" data-a="up" data-id="${a.id}" aria-label="Nosta Top 5:een">${UP}</button>`:''}<button class="ib" data-a="del" data-id="${a.id}" aria-label="Poista ${E(a.n)}">${X}</button></li>`).join('')}</ol>`};
