@@ -103,7 +103,13 @@ p,.hint{text-wrap:pretty}.lead p,.boot p{text-wrap:balance}h2,h3{text-wrap:balan
 @media(max-height:540px){.ban{--h:54px}.ban p{display:none}}
 /* viikko ja kuukausi */
 .grid2{display:grid;gap:0 32px}@media(min-width:900px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:520px;margin:auto;text-align:center}.cal b{font-size:14px}.cal button{aspect-ratio:1;position:relative;display:grid;place-items:center;font-weight:800;font-size:15px}.cal button i{position:absolute;inset:0;margin:auto;border-radius:50%;background:var(--c)}.cal button span{position:relative}.cal .has{color:var(--k)}.cal button:disabled{opacity:.35}
+.cal{max-width:520px;margin:auto;text-align:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.cwd,.cgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cwd{margin-bottom:5px}.cwd b{font-size:14px}
+.cgr{gap:1.5px;padding:1.5px;background:#dcc4a2;border-radius:14px;overflow:hidden}.cgr div{aspect-ratio:1;position:relative;background:var(--bg);color:var(--ink)}.cgr div:not(.day0){background:#fbead2}.cgr .has{background:var(--c)!important;color:var(--k)}
+.cgr span{position:absolute;font-weight:800;line-height:1;transition:opacity .18s}.cgr .nr{left:14%;top:14%;font-size:clamp(12px,3.9vw,16px)}.cgr .ct{inset:0;display:grid;place-items:center;font-size:clamp(17px,5.6vw,25px);opacity:0}.cgr .fut .nr{opacity:.4}.cgr .day0:not(.has) .ct{color:var(--mut)}
+.cnt .cgr .nr{opacity:0}.cnt .cgr .ct{opacity:1}
+.sw{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:520px;min-height:48px;margin:8px auto 0;font-weight:800;font-size:15px}.sw span{flex:1;padding:12px 0;color:var(--mut);opacity:.7;transition:opacity .18s,color .18s}.sw span:first-child{text-align:right}.sw span:last-child{text-align:left}.sw i{flex:none;width:54px;height:30px;padding:3px;border-radius:15px;background:var(--ink)}.sw i::before{content:"";display:block;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:transform .2s ease-out}
+.mon:not(.cnt) .sw span:first-child,.cnt .sw span:last-child{color:var(--ink);opacity:1}.cnt .sw i::before{transform:translateX(24px)}
+@media(prefers-reduced-motion:reduce){.cgr span,.sw span,.sw i::before{transition:none}}
 .six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:120px;margin:10px 0 14px;max-width:520px}.six div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px;font-weight:700}.six i{display:block;background:var(--b,#f0a07c);border-radius:8px 8px 0 0;min-height:2px}
 .st li{padding:7px 0;border-bottom:1px solid var(--line)}.st p{display:flex;justify-content:space-between;gap:12px;font-weight:700}.st div{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:4px;min-width:14px}.st i{background:var(--c)}
 /* aloitus */
@@ -223,7 +229,8 @@ return`<div class="pn"><button class="ar" id="n-" data-a="go" data-n="-1" aria-l
    kauden asiat: taulun nykyiset + jo poistetut, joilla on merkintöjä */
 const inPeriod=(b,ks,all)=>{const s=new Set(ks.flatMap(k=>ofDay(k,b))),l=list(b).filter(a=>all||s.has(a.id));return[...l,...[...s].filter(id=>acts[id].gone).map(id=>({id,...acts[id]}))]};
 const weekRows=(b,all)=>{const ks=week(sel),n=id=>ks.filter(k=>on(k,id)).length,l=inPeriod(b,ks,all).sort((x,y)=>n(y.id)-n(x.id));return l.length?`<ul class="rows wk"><li class="hd" aria-hidden="true"><span class="nm"></span><div class="c7">${ks.map(k=>`<b>${D[wd(k)]}</b>`).join('')}</div></li>${l.map(a=>`<li><span class="nm">${E(a.n)}</span><div class="c7">${ks.map(k=>chk(k,a,'<i></i>')).join('')}</div></li>`).join('')}</ul>`:'<p class="hint">Ei merkintöjä tällä viikolla.</p>'};
-function calendar(b){const ks=monthDays(sel),mx=Math.max(1,...ks.map(k=>count(k,b)));return`<div class="cal">${D.map(d=>`<b>${d}</b>`).join('')}${ks.map((k,i)=>{const c=count(k,b);return`<button data-a="open" data-d="${k}" class="${c?'has':''}" style="${cv(k)}${i?'':`;grid-column:${wd(k)+1}`}" ${k>today()?'disabled':''} aria-label="${short(k)} ${c} merkintää">${c?`<i style="width:${42+38*c/mx}%;height:${42+38*c/mx}%"></i>`:''}<span>${i+1}</span></button>`}).join('')}</div>`}
+/* seinäkalenteri: merkintöjä saanut päivä värjäytyy kokonaan. Napautus tai kytkin vaihtaa päivien numerot kirjausten määriin. */
+function calendar(b){const ks=monthDays(sel),p=wd(ks[0]),e=(7-(p+ks.length)%7)%7,tyhj=n=>'<div></div>'.repeat(n);return`<div class="mon${ui.cnt?' cnt':''}"><div class="cal" data-a="cnt"><div class="cwd">${D.map(d=>`<b>${d}</b>`).join('')}</div><div class="cgr">${tyhj(p)}${ks.map((k,i)=>{const c=count(k,b),f=k>today();return`<div class="day0${c?' has':''}${f?' fut':''}" style="${cv(k)}"><span class="nr">${i+1}</span>${f?'':`<span class="ct">${c}</span>`}</div>`}).join('')}${tyhj(e)}</div></div><button class="sw" id="cnt" data-a="cnt" role="switch" aria-checked="${!!ui.cnt}" aria-label="Näytä kirjausten määrät"><span data-side="0">Kalenteri</span><i></i><span data-side="1">Kirjaukset</span></button></div>`}
 function six(b){const ms=[5,4,3,2,1,0].map(i=>addMonth(sel.slice(0,8)+'01',-i)),v=ms.map(m=>sum(monthDays(m),b)),mx=Math.max(1,...v);return`<div class="six">${v.map((n,i)=>`<div>${n}<i style="height:${n/mx*70}px"></i>${M[+ms[i].slice(5,7)-1]}</div>`).join('')}</div>`}
 function stats(b){const ks=monthDays(sel),l=inPeriod(b,ks).map(a=>{const w=D.map((_,i)=>ks.filter(k=>wd(k)===i&&on(k,a.id)).length);return{...a,w,t:w.reduce((x,y)=>x+y)}}).sort((x,y)=>y.t-x.t),mx=l[0]?.t||1;
 return l.length?`<ul class="st">${l.map(a=>`<li><p><span class="nm">${E(a.n)}</span><span>${a.t===1?'1 päivä':a.t+' päivää'}</span></p><div style="width:${a.t/mx*100}%">${a.w.map((n,i)=>n?`<i style="flex:${n};--c:var(--d${i})"></i>`:'').join('')}</div></li>`).join('')}</ul>`:'<p class="hint">Ei merkintöjä tässä kuussa.</p>'}
@@ -259,13 +266,14 @@ const go=k=>{sel=k>today()?today():k};
 const act={
 nav(d){ui.v=d.v;ui.edit=false},board(d){ui.v='board';ui.b=+d.b;ui.edit=false;ui.cat=0;if($('.home'))ui.p='d'},
 sel(d){go(d.d);return 1},wk(d){go(add(sel,+d.n));return 1},now(){sel=today();return 1},per(d){ui.p=d.p;return 1},
-go(d){go(ui.p==='w'?add(sel,7*d.n):addMonth(sel,+d.n));return 1},open(d){sel=d.d;ui.p='d'},
+go(d){go(ui.p==='w'?add(sel,7*d.n):addMonth(sel,+d.n));return 1},
 edit(){ui.edit=!ui.edit;ui.cat=0},cat(d){ui.cat=+d.i;return 1},
 del(d){removeAct(d.id);return 1},up(d){const b=acts[d.id].b;moveTo(b,d.id,4);return 1},
 sug(d){const b=+d.b,h=list(b).find(a=>a.n.toLowerCase()===d.s.toLowerCase());h?removeAct(h.id):addAct(b,d.s);return 1},
 step(d){const inp=$('#new');if(inp?.value.trim())addAct(+inp.form.dataset.b,inp.value);if(inp)inp.value='';ui.cat=0;const s=Math.max(0,(prof?.step||0)+ +d.n);setProf({step:s});if(s===13)ui={...ui,v:'home'}}};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const d=t.dataset;
 if(d.a==='mark'){const[k,id]=(d.k||d.k2).split('|');return mark(id,k,!on(k,id))}
+if(d.a==='cnt'){const s=e.target.closest('[data-side]');ui.cnt=s?s.dataset.side==='1':!ui.cnt;$('.mon').classList.toggle('cnt',ui.cnt);$('#cnt').setAttribute('aria-checked',ui.cnt);return}
 const keep=act[d.a](d);saveUi();render();back();if(!keep)topScroll()});
 document.addEventListener('submit',e=>{e.preventDefault();const i=$('#new');if(addAct(+e.target.dataset.b,i.value))i.value='';render();$('#new')?.focus({preventScroll:true})});
 document.addEventListener('change',e=>{const id=e.target.dataset?.name;if(!id)return;const n=e.target.value.trim().replace(/\s+/g,' ').slice(0,80);if(!n){e.target.value=acts[id].n;return}if(n!==acts[id].n)setAct(id,{n})});
